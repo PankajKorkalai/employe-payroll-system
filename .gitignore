@@ -1,0 +1,30 @@
+# Maven build outputs
+**/target/
+*.jar
+*.war
+*.ear
+*.zip
+*.tar.gz
+*.rar
+
+# IDE specific settings
+**/.idea/
+**/*.iml
+**/*.ipr
+**/*.iws
+**/.classpath
+**/.project
+**/.settings/
+**/.factorypath
+**/bin/
+**/.vscode/
+**/.metadata/
+
+# Log files and database locks
+*.log
+*.mv.db
+*.trace.db
+
+# OS specific files
+.DS_Store
+Thumbs.db

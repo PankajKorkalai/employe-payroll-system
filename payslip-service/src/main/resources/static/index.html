@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuantumPay // Microservices Payroll Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <div class="glass-bg"></div>
+    <div class="glow-orb" id="orb-1"></div>
+    <div class="glow-orb" id="orb-2"></div>
+
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="brand">
+                <span class="brand-logo">⚡</span>
+                <div class="brand-text">
+                    <h1>QuantumPay</h1>
+                    <small>Microservices Orchestrated</small>
+                </div>
+            </div>
+            <nav class="nav-menu">
+                <button class="nav-btn active" data-tab="employees">
+                    <span class="icon">👤</span> Employee Registry
+                </button>
+                <button class="nav-btn" data-tab="attendance">
+                    <span class="icon">📅</span> Attendance Log
+                </button>
+                <button class="nav-btn" data-tab="payslip">
+                    <span class="icon">💵</span> Payslip Calculator
+                </button>
+                <button class="nav-btn" data-tab="directory">
+                    <span class="icon">🗂️</span> System Data
+                </button>
+            </nav>
+            <div class="system-status">
+                <h3>SERVICE HEALTH</h3>
+                <div class="status-item">
+                    <span class="status-dot green"></span>
+                    <span>Payslip Service (:8082)</span>
+                </div>
+                <div class="status-item">
+                    <span class="status-dot green"></span>
+                    <span>Employee Service (:8081)</span>
+                </div>
+                <div class="status-item">
+                    <span class="status-dot green"></span>
+                    <span>Attendance Service (:8083)</span>
+                </div>
+                <div class="status-item">
+                    <span class="status-dot green"></span>
+                    <span>Eureka Registry (:8761)</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <header class="top-bar">
+                <div class="page-title">
+                    <h2 id="current-tab-title">Employee Registry</h2>
+                    <p id="current-tab-desc">Add and manage organizational personnel profiles</p>
+                </div>
+                <div class="quick-stats">
+                    <div class="stat-bubble">
+                        <span class="stat-val" id="stat-emp-count">0</span>
+                        <span class="stat-lbl">Employees</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Notification Host -->
+            <div id="toast-container"></div>
+
+            <!-- Tab Sections -->
+            <div class="tab-panel active" id="tab-employees">
+                <div class="grid-layout">
+                    <div class="card glass-card form-card">
+                        <div class="card-header">
+                            <span class="card-icon">➕</span>
+                            <h3>Register New Employee</h3>
+                        </div>
+                        <form id="employee-form" class="dashboard-form">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="emp-id">Employee ID *</label>
+                                    <input type="text" id="emp-id" placeholder="e.g. EMP001" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="emp-name">Full Name *</label>
+                                    <input type="text" id="emp-name" placeholder="e.g. Arthur Pendragon" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="emp-email">Email Address *</label>
+                                    <input type="email" id="emp-email" placeholder="e.g. arthur@excalibur.com" required>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="emp-dept">Department</label>
+                                    <input type="text" id="emp-dept" placeholder="e.g. Engineering">
+                                </div>
+                                <div class="form-group">
+                                    <label for="emp-desg">Designation</label>
+                                    <input type="text" id="emp-desg" placeholder="e.g. Senior Architect">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="emp-rate">Daily Rate (USD) *</label>
+                                <div class="input-prefix-wrapper">
+                                    <span class="prefix">$</span>
+                                    <input type="number" id="emp-rate" min="0" step="0.01" placeholder="e.g. 150.00" required>
+                                </div>
+                            </div>
+                            <button type="submit" class="submit-btn primary-gradient">
+                                <span>Save Employee Profile</span>
+                            </button>
+                        </form>
+                    </div>
+
+                    <div class="card glass-card info-card flex-center">
+                        <div class="info-content">
+                            <div class="illustration">👤✨</div>
+                            <h3>Instant Employee Persistence</h3>
+                            <p>Data recorded in the registry is immediately stored via the JPA engine on `employee-service`. It is immediately cataloged and available to the payslip orchestration broker.</p>
+                            <div class="feature-bullets">
+                                <div class="bullet-item"><span>⚡</span> Automatic UID checking</div>
+                                <div class="bullet-item"><span>⚡</span> Dynamic rate definitions</div>
+                                <div class="bullet-item"><span>⚡</span> REST controller response payload</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tab-panel" id="tab-attendance">
+                <div class="grid-layout">
+                    <div class="card glass-card form-card">
+                        <div class="card-header">
+                            <span class="card-icon">✍️</span>
+                            <h3>Log Monthly Attendance</h3>
+                        </div>
+                        <form id="attendance-form" class="dashboard-form">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="att-emp-select">Select Employee *</label>
+                                    <select id="att-emp-select" required>
+                                        <option value="">-- Choose Employee --</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="att-month">Payroll Month *</label>
+                                    <input type="month" id="att-month" value="2026-05" required>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="att-total">Calendar Days *</label>
+                                    <input type="number" id="att-total" min="1" max="31" value="31" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="att-present">Days Present *</label>
+                                    <input type="number" id="att-present" min="0" max="31" value="22" required>
+                                </div>
+                            </div>
+                            <button type="submit" class="submit-btn secondary-gradient">
+                                <span>Submit Attendance Record</span>
+                            </button>
+                        </form>
+                    </div>
+
+                    <div class="card glass-card info-card flex-center">
+                        <div class="info-content">
+                            <div class="illustration">📊📅</div>
+                            <h3>Flexible Attendance Models</h3>
+                            <p>Registers month-to-month statistics for employees to the dedicated `attendence-service`. It forms the core variable factor in monthly compensation math.</p>
+                            <div class="feature-bullets">
+                                <div class="bullet-item"><span>⚡</span> Supports quick record updates</div>
+                                <div class="bullet-item"><span>⚡</span> Isolated microservice state</div>
+                                <div class="bullet-item"><span>⚡</span> Calculated dynamically inside Orchestrator</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tab-panel" id="tab-payslip">
+                <div class="payslip-calculator-layout">
+                    <!-- Configurator Card -->
+                    <div class="card glass-card calculator-sidebar">
+                        <div class="card-header">
+                            <span class="card-icon">⚙️</span>
+                            <h3>Generate Payslip</h3>
+                        </div>
+                        <form id="calculate-form" class="dashboard-form">
+                            <div class="form-group">
+                                <label for="calc-emp-select">Employee *</label>
+                                <select id="calc-emp-select" required>
+                                    <option value="">-- Choose Employee --</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="calc-month">Target Month *</label>
+                                <input type="month" id="calc-month" value="2026-05" required>
+                            </div>
+                            <button type="submit" class="submit-btn success-gradient">
+                                <span>Orchestrate & Calculate</span>
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Output Card (The beautiful Payslip) -->
+                    <div class="payslip-display-container">
+                        <!-- Initial Placeholder -->
+                        <div id="payslip-placeholder" class="card glass-card flex-center empty-state">
+                            <div class="empty-icon">💵</div>
+                            <h3>Awaiting Orchestration Input</h3>
+                            <p>Select an employee and billing cycle. The Orchestrator will query `employee-service` and `attendence-service` concurrently via OpenFeign to construct the salary analysis.</p>
+                        </div>
+
+                        <!-- actual payslip sheet (hidden initially) -->
+                        <div id="payslip-sheet" class="payslip-sheet-card hidden">
+                            <div class="payslip-watermark">PAID</div>
+                            
+                            <div class="payslip-header">
+                                <div class="comp-logo-box">
+                                    <span class="logo">⚡</span>
+                                    <div>
+                                        <h2>QUANTUMPAY</h2>
+                                        <small>Payroll Broker Orchestration</small>
+                                    </div>
+                                </div>
+                                <div class="payslip-doc-meta">
+                                    <h3>OFFICIAL PAYSLIP</h3>
+                                    <span class="period" id="ps-meta-month">MAY 2026</span>
+                                </div>
+                            </div>
+
+                            <hr class="divider">
+
+                            <div class="payslip-grid">
+                                <div class="payslip-block">
+                                    <h4>EMPLOYEE INFORMATION</h4>
+                                    <div class="data-row">
+                                        <span class="lbl">ID:</span>
+                                        <span class="val bold text-accent" id="ps-emp-id">EMP001</span>
+                                    </div>
+                                    <div class="data-row">
+                                        <span class="lbl">Name:</span>
+                                        <span class="val text-light" id="ps-emp-name">Arthur Pendragon</span>
+                                    </div>
+                                    <div class="data-row">
+                                        <span class="lbl">Email:</span>
+                                        <span class="val" id="ps-emp-email">arthur@excalibur.com</span>
+                                    </div>
+                                </div>
+                                <div class="payslip-block">
+                                    <h4>ORGANIZATIONAL DETAILS</h4>
+                                    <div class="data-row">
+                                        <span class="lbl">Department:</span>
+                                        <span class="val text-light" id="ps-emp-dept">Engineering</span>
+                                    </div>
+                                    <div class="data-row">
+                                        <span class="lbl">Designation:</span>
+                                        <span class="val text-light" id="ps-emp-desg">Senior Architect</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <hr class="divider">
+
+                            <div class="payslip-grid">
+                                <div class="payslip-block">
+                                    <h4>ATTENDANCE METRICS</h4>
+                                    <div class="attendance-pill-container">
+                                        <div class="att-pill">
+                                            <span class="num" id="ps-att-total">31</span>
+                                            <span class="lbl">Total Days</span>
+                                        </div>
+                                        <div class="att-pill success">
+                                            <span class="num" id="ps-att-present">22</span>
+                                            <span class="lbl">Present</span>
+                                        </div>
+                                        <div class="att-pill danger">
+                                            <span class="num" id="ps-att-absent">9</span>
+                                            <span class="lbl">Absent</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="payslip-block">
+                                    <h4>COMPENSATION METRICS</h4>
+                                    <div class="data-row">
+                                        <span class="lbl">Daily Base Rate:</span>
+                                        <span class="val bold" id="ps-rate">$150.00</span>
+                                    </div>
+                                    <div class="data-row">
+                                        <span class="lbl">Working Factor:</span>
+                                        <span class="val italic text-light" id="ps-factor">22 Days @ $150.00</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <hr class="divider">
+
+                            <div class="salary-sheet">
+                                <div class="earnings-block">
+                                    <h4>EARNINGS</h4>
+                                    <div class="item-row">
+                                        <span>Earned Basic Salary</span>
+                                        <span class="val" id="ps-basic">$3,300.00</span>
+                                    </div>
+                                    <div class="item-row text-success">
+                                        <span>Allowances (10% HRA / Special)</span>
+                                        <span class="val" id="ps-allowance">+$330.00</span>
+                                    </div>
+                                </div>
+                                <div class="deductions-block">
+                                    <h4>DEDUCTIONS</h4>
+                                    <div class="item-row text-danger">
+                                        <span>Regulatory PF & Tax (5%)</span>
+                                        <span class="val" id="ps-deduction">-$165.00</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="net-salary-block">
+                                <div class="net-banner">
+                                    <span>NET MONTHLY DISBURSEMENT</span>
+                                    <h1 id="ps-net">$3,465.00</h1>
+                                </div>
+                            </div>
+
+                            <div class="payslip-footer">
+                                <p>🛡️ This document was digitally signed and calculated by QuantumPay Orchestration Broker via Eureka and Feign client networks. Security logs verified.</p>
+                                <button class="action-btn outline-btn" id="print-payslip-btn">
+                                    <span>Print / Export PDF</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Directory / System Data Tab -->
+            <div class="tab-panel" id="tab-directory">
+                <div class="directory-layout">
+                    <!-- Employees Table -->
+                    <div class="card glass-card table-card">
+                        <div class="card-header flex-header">
+                            <div class="header-main">
+                                <span class="card-icon">👥</span>
+                                <h3>Registered Employees Directory</h3>
+                            </div>
+                            <button class="refresh-btn" id="refresh-emp-btn">🔄 Sync</button>
+                        </div>
+                        <div class="table-container">
+                            <table id="directory-emp-table">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Name</th>
+                                        <th>Email</th>
+                                        <th>Department</th>
+                                        <th>Designation</th>
+                                        <th>Daily Rate</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td colspan="6" class="text-center italic">No employee data synchronized yet</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Attendance Table -->
+                    <div class="card glass-card table-card">
+                        <div class="card-header flex-header">
+                            <div class="header-main">
+                                <span class="card-icon">📈</span>
+                                <h3>Recorded Attendance Log</h3>
+                            </div>
+                            <button class="refresh-btn" id="refresh-att-btn">🔄 Sync</button>
+                        </div>
+                        <div class="table-container">
+                            <table id="directory-att-table">
+                                <thead>
+                                    <tr>
+                                        <th>Emp ID</th>
+                                        <th>Month</th>
+                                        <th>Calendar Days</th>
+                                        <th>Days Present</th>
+                                        <th>Days Absent</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td colspan="5" class="text-center italic">No attendance records mapped yet</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="index.js"></script>
+</body>
+</html>
